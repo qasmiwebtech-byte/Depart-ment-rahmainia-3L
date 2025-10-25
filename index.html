@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Departments of the Jamia - Madrasah Rahmaniya Supaul</title>
+
+  <!-- ✅ Google Font & Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root {
+      --cream: #FFF7E6;
+      --green: #0B6B3A;
+      --text: #1a1a1a;
+      --radius: 16px;
+      --gold: #d4af37;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: #f3f5f4;
+      font-family: "Merriweather", serif;
+      line-height: 1.9;
+    }
+
+    .lang-switch {
+      position: fixed;
+      top: 15px;
+      right: 20px;
+      background: var(--cream);
+      border: 2px solid var(--green);
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      z-index: 999;
+      padding: 6px 10px;
+    }
+
+    .lang-switch button {
+      background: none;
+      border: none;
+      color: var(--green);
+      font-weight: 600;
+      margin: 0 4px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .lang-switch button:hover {
+      color: var(--gold);
+      text-shadow: 0 0 4px rgba(212, 175, 55, 0.6);
+    }
+
+    .wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 60px 15px 40px;
+    }
+
+    h1 {
+      color: var(--green);
+      text-align: center;
+      font-size: clamp(24px, 4vw, 38px);
+      font-weight: 700;
+      text-shadow: 0 0 8px rgba(11, 150, 80, 0.4);
+      margin-bottom: 15px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #555;
+      font-size: 18px;
+      margin-bottom: 25px;
+    }
+
+    /* 🔰 Department box */
+    .dept-box {
+      width: min(100%, 900px);
+      background: var(--cream);
+      border: 2.5px solid var(--green);
+      border-radius: var(--radius);
+      margin-bottom: 18px;
+      overflow: hidden;
+      box-shadow: 0 4px 18px rgba(11, 107, 58, 0.25);
+      transition: all 0.4s ease;
+    }
+
+    /* ✨ Golden Border for Header */
+    .dept-header {
+      background: linear-gradient(to right, #0b6b3a, #138b4a);
+      color: white;
+      padding: 16px 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 18px;
+      font-weight: 600;
+      position: relative;
+      transition: 0.3s;
+      border-bottom: 1px solid var(--gold);
+      box-shadow: inset 0 -1px 0.5px rgba(212, 175, 55, 0.7);
+    }
+
+    .dept-header::before {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: 0.9;
+      box-shadow: 0 0 6px rgba(212, 175, 55, 0.6);
+    }
+
+    .dept-header:hover {
+      background: linear-gradient(to right, #0d8f4b, #15a65b);
+      transform: scale(1.01);
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.6);
+    }
+
+    .dept-header i {
+      margin-right: 12px;
+      font-size: 22px;
+      min-width: 25px;
+    }
+
+    .arrow {
+      transition: transform 0.3s ease;
+    }
+
+    .dept-box.active .arrow {
+      transform: rotate(180deg);
+    }
+
+    .dept-content {
+      max-height: 0;
+      overflow: hidden;
+      background: var(--cream);
+      color: var(--text);
+      font-size: 17px;
+      text-align: justify;
+      white-space: pre-wrap;
+      padding: 0 20px;
+      transition: all 0.6s ease;
+    }
+
+    .dept-box.active .dept-content {
+      max-height: 3000px;
+      padding: 20px;
+    }
+
+    .pattern {
+      width: 100%;
+      max-width: 960px;
+      height: 16px;
+      margin-top: 25px;
+      background: repeating-linear-gradient(
+        135deg,
+        var(--green),
+        var(--green) 8px,
+        transparent 8px,
+        transparent 16px
+      ),
+      repeating-linear-gradient(
+        45deg,
+        var(--green),
+        var(--green) 8px,
+        transparent 8px,
+        transparent 16px
+      );
+      opacity: 0.8;
+      border-radius: 5px;
+    }
+
+    /* Hidden Language Sections */
+    .lang-section { display: none; }
+    .lang-section.active { display: block; }
+  </style>
+</head>
+
+<body>
+  <!-- 🌐 Language Switch -->
+  <div class="lang-switch">
+    <button id="btn-en">English</button>|
+    <button id="btn-ur">اردو</button>|
+    <button id="btn-hi">हिन्दी</button>
+  </div>
+
+  <!-- ===================== ENGLISH VERSION ===================== -->
+  <section id="lang-en" class="lang-section active">
+    <main class="wrapper">
+      <h1>Departments of the Jamia</h1>
+      <div class="subtitle">Madrasah Rahmaniya, Supaul Darbhanga</div>
+
+      <!-- ✅ All Department Boxes -->
+      <div class="dept-box"><div class="dept-header"><div><i class="fa-solid fa-university"></i> General Overview</div><i class="fa-solid fa-chevron-down arrow"></i></div><div class="dept-content">Madrasah Rahmaniya, a great institution devoted to the spread of Islamic knowledge and practice, comprises several academic and training departments. Each department works in its specific area with dedication and discipline so that the religious, moral, and intellectual upbringing of students may be achieved in the best possible way.</div></div>
+
+      <div class="dept-box"><div class="dept-header"><div><i class="fa-solid fa-users-gear"></i> Department of Administration</div><i class="fa-solid fa-chevron-down arrow"></i></div><div class="dept-content">According to the constitution of the Madrasah, a regular Majlis-e-Shura (Advisory Council) and Majlis-e-Amilah (Executive Committee) have been established to supervise and manage all administrative and other related affairs.
+The current president of this council is Hazrat Maulana Sayyid Ahmad Wali Faisal Rahmani (may his blessings continue), Sajjada Nashin of Khanqah Rahmani, Monghyr, and Amir-e-Shariat of Bihar, Odisha, and Jharkhand.
+Honorable personalities from within and outside the region are members of the council who review and monitor the academic and administrative progress of the institution. The Department of Administration represents the Majlis-e-Shura in managing these affairs.</div></div>
+
+      <div class="dept-box"><div class="dept-header"><div><i class="fa-solid fa-book-reader"></i> Department of Education and Training</div><i class="fa-solid fa-chevron-down arrow"></i></div><div class="dept-content">Madrasah Rahmaniya, Supaul, has a well-organized system of education from the elementary Arabic level up to the final year of Daurah-e-Hadith Sharif.
+The syllabus follows the traditional Dars-e-Nizami curriculum and also includes modern subjects such as History, Geography, English, Hindi, Science, and Mathematics, for which proper arrangements have been made.
+At present, 22 highly qualified teachers are engaged in teaching various Islamic and modern sciences.
+This department also supervises educational activities, student discipline, and conducts mid-term and annual examinations.</div></div>
+
+      <div class="dept-box"><div class="dept-header"><div><i class="fa-solid fa-bed"></i> Hostel</div><i class="fa-solid fa-chevron-down arrow"></i></div><div class="dept-content">The Madrasah hostel provides complete accommodation and meals for more than 500 students. Six teachers are appointed as hostel supervisors to manage the residence and welfare of the students.</div></div>
+
+      <div class="dept-box"><div class="dept-header"><div><i class="fa-solid fa-quran"></i> Department of Hifz and Tajweed</div><i class="fa-solid fa-chevron-down arrow"></i></div><div class="dept-content">The Holy Qur'an is the most sacred and blessed Book revealed by Almighty Allah. Reciting it correctly is an essential duty for every Muslim.
+Alongside memorization (Hifz), the Madrasah also runs a separate Tajweed department under the supervision of eight skilled Huffaz and Qurra'.
+Students are trained to recite the Qur'an with proper pronunciation and articulation (Makharij).
+For the past ten years, an annual event is organized in which selected students recite the entire Qur'an in one day.
+Last year, 18 students successfully completed this remarkable feat in the presence of renowned Qurra' from well-known institutions and were awarded valuable prizes.
+Those enrolling in the Arabic section in the coming session will also receive scholarships.
+This year, around 25 students are preparing for this achievement. May Allah grant them success. Ameen.</div></div>
+
+      <div class="dept-box"><div class="dept-header"><div><i class="fa-solid fa-book"></i> Library</div><i class="fa-solid fa-chevron-down arrow"></i></div><div class="dept-content">The Madrasah has its own library containing more than ten thousand valuable books on various religious and academic subjects.
+Due to the growing number of students, the current library space has become insufficient.
+Many generous donors have recently gifted new books, and three glass cupboards are needed to store them properly.
+The Madrasah appeals to kind-hearted benefactors to donate rare and authentic books on Tafsir, Hadith, Fiqh, and Fatwa literature.</div></div>
+
+      <div class="dept-box"><div class="dept-header"><div><i class="fa-solid fa-scroll"></i> Department of Fatwa</div><i class="fa-solid fa-chevron-down arrow"></i></div><div class="dept-content">This is one of the most important and permanent departments of the Madrasah.
+It provides well-researched and satisfactory answers to religious queries received from different places.
+There is a great need for rare books of Fiqh and Fatwa in this department, and it relies heavily on the support of generous patrons.
+Currently, two highly capable and experienced Muftis are serving in this department.</div></div>
+
+      <div class="dept-box"><div class="dept-header"><div><i class="fa-solid fa-scale-balanced"></i> Islamic Judiciary (Darul Qaza)</div><i class="fa-solid fa-chevron-down arrow"></i></div><div class="dept-content">This department plays a crucial role in resolving family, domestic, and social disputes among Muslims according to the principles of justice and equality laid down in the Qur'an and Hadith.
+So far, more than 12,000 cases have been successfully settled, and this service continues efficiently.</div></div>
+
+      <div class="dept-box"><div class="dept-header"><div><i class="fa-solid fa-utensils"></i> Department of Meals and Catering</div><i class="fa-solid fa-chevron-down arrow"></i></div><div class="dept-content">The Madrasah kitchen provides three meals daily—breakfast, lunch, and dinner—to 495 poor and deserving students throughout the year.
+Four cooks are appointed, and the entire system is supervised by a Nazim Matbakh (Kitchen In-Charge).</div></div>
+
+      <div class="dept-box"><div class="dept-header"><div><i class="fa-solid fa-desktop"></i> Computer Department</div><i class="fa-solid fa-chevron-down arrow"></i></div><div class="dept-content">Considering the importance of computer education in the modern era, this department was established a few years ago by the National Council for Promotion of Urdu Language (NCPUL) under the Ministry of Human Resource Development, Government of India.
+A one-year Diploma course is offered in Urdu medium along with instruction in Hindi and English.</div></div>
+
+      <div class="dept-box"><div class="dept-header"><div><i class="fa-solid fa-mosque"></i> Department of Preaching and Propagation (Shu'bah Tabligh)</div><i class="fa-solid fa-chevron-down arrow"></i></div><div class="dept-content">To promote Islamic unity, moral reform, and the message of Islam, a special department for Da'wah and Tabligh has been established.
+Teachers and students actively participate in preaching activities during their free time, visiting nearby villages and communities to deliver speeches and invite people to live in accordance with Islamic values.</div></div>
+
+      <div class="dept-box"><div class="dept-header"><div><i class="fa-solid fa-hammer"></i> Department of Construction</div><i class="fa-solid fa-chevron-down arrow"></i></div><div class="dept-content">This is an independent department responsible for the construction and maintenance of the main campus and branch buildings throughout the year.
+Experienced professionals work in this section.
+Currently, the Madrasah has 70 rooms. Due to the increasing number of students and teachers, it has become necessary to construct additional classrooms and facilities.
+Ongoing projects include ten new rooms, a spacious mosque, and 25 new toilets and ablution areas.
+Some construction has already been completed.
+Considering rising costs, the administration hopes that supporters will continue their generous contributions to help make Madrasah Rahmaniya a model institution and complete its development projects.</div></div>
+
+      <div class="dept-box"><div class="dept-header"><div><i class="fa-solid fa-bolt"></i> Department of Electrical Services</div><i class="fa-solid fa-chevron-down arrow"></i></div><div class="dept-content">Because of frequent power cuts in the area, students used to face great difficulty in their studies.
+By Allah's grace, a large generator has now been installed.
+The Department of Electrical Services manages the supply of electricity, water, and related facilities.</div></div>
+
+      <div class="dept-box"><div class="dept-header"><div><i class="fa-solid fa-language"></i> Association for Linguistic Development (Anjuman Islah al-Lisan)</div><i class="fa-solid fa-chevron-down arrow"></i></div><div class="dept-content">To develop students' oratory and writing skills and enhance their ability in Da'wah and public speaking, the Anjuman Islah al-Lisan was established.
+Under the guidance of two expert teachers, weekly programs are held every Thursday after Maghrib until Isha, where students practice speeches, recitations, Naats, and poems in Urdu, Arabic, Hindi, and English.
+Mid-term and annual competitions are organized, and prizes are distributed to encourage students.
+This association has its own mini-library containing about 3,000 books on various subjects, along with a collection of popular newspapers, journals, and magazines from across the country.</div></div>
+
+      <div class="pattern"></div>
+    </main>
+  </section>
+
+  <!-- ===================== URDU VERSION ===================== -->
+  <section id="lang-ur" class="lang-section" dir="rtl">
+    <main class="wrapper">
+      <h1>شعبہ جات جامعہ</h1>
+      <div class="subtitle">مدرسہ رحمانیہ، سوپول دربھنگہ</div>
+
+      <div class="dept-box"><div class="dept-header"><div><i class="fa-solid fa-university"></i> تعارفی خاکہ</div><i class="fa-solid fa-chevron-down arrow"></i></div><div class="dept-content">مدرسہ رحمانیہ، ایک عظیم ادارہ ہے جو علم و عمل کی اشاعت کے لیے وقف ہے۔ اس میں کئی علمی و تربیتی شعبے شامل ہیں، ہر شعبہ اپنے مخصوص دائرہ کار میں پوری محنت و نظم کے ساتھ کام کرتا ہے تاکہ طلبہ کی دینی، اخلاقی اور فکری تربیت بہترین انداز میں ہو سکے۔</div></div>
+
+      <div class="dept-box"><div class="dept-header"><div><i class="fa-solid fa-users-gear"></i> شعبہ انتظامیہ</div><i class="fa-solid fa-chevron-down arrow"></i></div><div class="dept-content">مدرسہ کے دستور کے مطابق، تمام انتظامی اور دیگر متعلقہ امور کی نگرانی اور انتظام کے لیے ایک باقاعدہ مجلس شوریٰ اور مجلس عامہ قائم کی گئی ہے۔
+اس مجلس کے موجودہ صدر حضرت مولانا سید احمد ولی فیض الرحمانی (دامت برکاتہم)، خانقاہ رحمانی مونگیر کے سجادہ نشین اور بہار، اوڈیشا اور جھارکھنڈ کے امیر شریعت ہیں۔
+علاقے کے اندر اور باہر کی معزز شخصیات اس مجلس کی رکن ہیں جو ادارے کی تعلیمی و انتظامی ترقی کا جائزہ لیتی ہیں اور نگرانی کرتی ہیں۔ شعبہ انتظامیہ ان امور کے انتظام میں مجلس شوریٰ کی نمائندگی کرتا ہے۔</div></div>
+
+      <div class="dept-box"><div class="dept-header"><div><i class="fa-solid fa-book-reader"></i> شعبہ تعلیم و تربیت</div><i class="fa-solid fa-chevron-down arrow"></i></div><div class="dept-content">مدرسہ رحمانیہ، سوپول میں ابتدائی عربی سطح سے لے کر دورہ حدیث شریف کے آخری سال تک تعلیم کا ایک منظم نظام ہے۔
+نصاب میں روایتی درس نظامی کے ساتھ ساتھ جدید مضامین جیسے تاریخ، جغرافیہ، انگریزی، ہندی، سائنس اور ریاضی بھی شامل ہیں، جن کے لیے مناسب انتظامات کیے گئے ہیں۔
+فی الحال، 22 انتہائی قابل اساتذہ مختلف اسلامی و جدید علوم کی تعلیم میں مصروف ہیں۔
+یہ شعبہ تعلیمی سرگرمیوں، طلبہ کے نظم و ضبط کی نگرانی کرتا ہے اور نصف سالہ اور سالانہ امتحانات بھی منعقد کراتا ہے۔</div></div>
+
+      <div class="dept-box"><div class="dept-header"><div><i class="fa-solid fa-bed"></i> ہاسٹل</div><i class="fa-solid fa-chevron-down arrow"></i></div><div class="dept-content">مدرسہ ہاسٹل 500 سے زائد طلبہ کے لیے مکمل رہائش اور کھانے کا انتظام فراہم کرتا ہے۔ طلبہ کی رہائش اور بہبود کے انتظام کے لیے چھ اساتذہ کو ہاسٹل سپروائزر مقرر کیا گیا ہے۔</div></div>
+
+      <div class="dept-box"><div class="dept-header"><div><i class="fa-solid fa-quran"></i> شعبہ حفظ و تجوید</div><i class="fa-solid fa-chevron-down arrow"></i></div><div class="dept-content">قرآن پاک اللہ تعالیٰ کی نازل کردہ سب سے مقدس اور با برکت کتاب ہے۔ اسے صحیح طریقے سے پڑھنا ہر مسلمان کا اہم فریضہ ہے۔
+حفظ کے ساتھ ساتھ، مدرسہ میں آٹھ ماہر حفاظ و قراء کی نگرانی میں تجوید کا ایک الگ شعبہ بھی چلایا جاتا ہے۔
+طلبہ کو قرآن کو صحیح تلفظ اور مخارج کے ساتھ پڑھنے کی تربیت دی جاتی ہے۔
+گزشتہ دس سالوں سے، ایک سالانہ تقریب کا انعقاد کیا جاتا ہے جس میں منتخب طلبہ ایک ہی دن میں پورا قرآن پاک تلاوت کرتے ہیں۔
+گزشتہ سال، 18 طلبہ نے معروف اداروں کے نامور قراء کی موجودگی میں اس قابل ذکر کارنامے کو کامیابی سے مکمل کیا اور انہیں قیمتی انعامات سے نوازا گیا۔
+آنے والے سیشن میں عربی سیکشن میں داخلہ لینے والوں کو وظیفہ بھی دیا جائے گا۔
+اس سال تقریباً 25 طلبہ اس کارنامے کے لیے تیاری کر رہے ہیں۔ اللہ تعالیٰ انہیں کامیابی عطا فرمائے۔ آمین۔</div></div>
+
+      <div class="dept-box"><div class="dept-header"><div><i class="fa-solid fa-book"></i> کتب خانہ</div><i class="fa-solid fa-chevron-down arrow"></i></div><div class="dept-content">مدرسہ کا اپنا کتب خانہ ہے جس میں مختلف مذہبی و تعلیمی موضوعات پر دس ہزار سے زیادہ قیمتی کتابیں موجود ہیں۔
+طلبہ کی بڑھتی ہوئی تعداد کی وجہ سے، موجودہ کتب خانہ کی جگہ ناکافی ہو گئی ہے۔
+حالیہ دنوں میں بہت سے سخی عطیہ دہندگان نے نئی کتابیں تحفہ میں دی ہیں، اور انہیں مناسب طریقے سے رکھنے کے لیے تین شیشے کے الماریوں کی ضرورت ہے۔
+مدرسہ مخلص احباب سے اپیل کرتا ہے کہ تفسیر، حدیث، فقہ اور فتوٰی ادب پر نایاب اور مستند کتابیں عطیہ کریں۔</div></div>
+
+      <div class="dept-box"><div class="dept-header"><div><i class="fa-solid fa-scroll"></i> شعبہ افتاء</div><i class="fa-solid fa-chevron-down arrow"></i></div><div class="dept-content">یہ مدرسہ کے اہم ترین اور مستقل شعبوں میں سے ایک ہے۔
+یہ مختلف مقامات سے موصول ہونے والے مذہبی سوالات کے تحقیقی اور تسلی بخش جوابات فراہم کرتا ہے۔
+اس شعبے میں فقہ و افتاء کی نایاب کتابوں کی بہت ضرورت ہے، اور یہ سخی سرپرستوں کی حمایت پر بہت زیادہ انحصار کرتا ہے۔
+فی الحال، دو انتہائی قابل اور تجربہ کار مفتی اس شعبے میں خدمات انجام دے رہے ہیں۔</div></div>
+
+      <div class="dept-box"><div class="dept-header"><div><i class="fa-solid fa-scale-balanced"></i> اسلامی عدالت (دار القضاء)</div><i class="fa-solid fa-chevron-down arrow"></i></div><div class="dept-content">یہ شعبہ قرآن و حدیث میں بیان کردہ انصاف و مساوات کے اصولوں کے مطابق مسلمانوں کے درمیان خاندانی، گھریلو اور سماجی تنازعات کو حل کرنے میں اہم کردار ادا کرتا ہے۔
+اب تک 12,000 سے زیادہ مقدمات کامیابی سے طے کیے جا چکے ہیں، اور یہ خدمت موثر طریقے سے جاری ہے۔</div></div>
+
+      <div class="dept-box"><div class="dept-header"><div><i class="fa-solid fa-utensils"></i> شعبہ طعام و رسد</div><i class="fa-solid fa-chevron-down arrow"></i></div><div class="dept-content">مدرسہ کی باورچی خانہ سال بھر 495 غریب اور مستحق طلبہ کو روزانہ تین وقت کا کھانا - ناشتہ، دوپہر کا کھانا اور رات کا کھانا - فراہم کرتی ہے۔
+چار باورچی مقرر ہیں، اور پورا نظام ناظم مطبخ (کچن انچارج) کی نگرانی میں چلتا ہے۔</div></div>
+
+      <div class="dept-box"><div class="dept-header"><div><i class="fa-solid fa-desktop"></i> شعبہ کمپیوٹر</div><i class="fa-solid fa-chevron-down arrow"></i></div><div class="dept-content">جدید دور میں کمپیوٹر تعلیم کی اہمیت کو مد نظر رکھتے ہوئے، یہ شعبہ کچھ سال پہلے حکومت ہند کے وزارت انسانی وسائل کی ترقی کے تحت نیشنل کونسل فار پروموشن آف اردو لینگویج (NCPUL) کے ذریعے قائم کیا گیا تھا۔
+ایک سالہ ڈپلوما کورس اردو میڈیم میں پیش کیا جاتا ہے جس میں ہندی اور انگریزی میں ہدایات بھی شامل ہیں۔</div></div>
+
+      <div class="dept-box"><div class="dept-header"><div><i class="fa-solid fa-mosque"></i> شعبہ دعوت و تبلیغ</div><i class="fa-solid fa-chevron-down arrow"></i></div><div class="dept-content">اسلامی اتحاد، اخلاقی اصلاح اور اسلام کے پیغام کو فروغ دینے کے لیے، دعوت و تبلیغ کا ایک خصوصی شعبہ قائم کیا گیا ہے۔
+اساتذہ اور طلبہ اپنے فارغ اوقات میں تبلیغی سرگرمیوں میں فعال طور پر حصہ لیتے ہیں، قریبی گاؤں اور کمیونٹیز کا دورہ کرتے ہیں اور تقریریں کرتے ہیں اور لوگوں کو اسلامی اقدار کے مطابق زندگی گزارنے کی دعوت دیتے ہیں۔</div></div>
+
+      <div class="dept-box"><div class="dept-header"><div><i class="fa-solid fa-hammer"></i> شعبہ تعمیرات</div><i class="fa-solid fa-chevron-down arrow"></i></div><div class="dept-content">یہ ایک آزاد شعبہ ہے جو سال بھر مین کیمپس اور شاخوں کی عمارتوں کی تعمیر اور دیکھ بھال کا ذمہ دار ہے۔
+اس سیکشن میں تجربہ کار پیشہ ور افراد کام کرتے ہیں۔
+فی الحال، مدرسہ میں 70 کمرے ہیں۔ طلبہ اور اساتذہ کی بڑھتی ہوئی تعداد کی وجہ سے، اضافی کلاس رومز اور سہولیات کی تعمیر ضروری ہو گئی ہے۔
+جاری منصوبوں میں دس نئے کمرے، ایک وسیع مسجد، اور 25 نئے بیت الخلا اور وضو کے علاقے شامل ہیں۔
+کچھ تعمیراتی کام پہلے ہی مکمل ہو چکا ہے۔
+بڑھتی ہوئی لاگت کو دیکھتے ہوئے، انتظامیہ کو امید ہے کہ حامی مدرسہ رحمانیہ کو ایک نمونہ ادارہ بنانے اور اس کی ترقیاتی منصوبوں کو مکمل کرنے میں مدد کے لیے اپنے سخیانہ تعاون جاری رکھیں گے۔</div></div>
+
+      <div class="dept-box"><div class="dept-header"><div><i class="fa-solid fa-bolt"></i> شعبہ برقی خدمات</div><i class="fa-solid fa-chevron-down arrow"></i></div><div class="dept-content">علاقے میں بجلی کی کٹوتی کی کثرت کی وجہ سے، طلبہ کو اپنی تعلیم میں سخت مشکلات کا سامنا کرنا پڑتا تھا۔
+اللہ کے فضل سے، اب ایک بڑا جنریٹر لگا دیا گیا ہے۔
+شعبہ برقی خدمات بجلی، پانی اور متعلقہ سہولیات کی فراہمی کا انتظام کرتا ہے۔</div></div>
+
+      <div class="dept-box"><div class="dept-header"><div><i class="fa-solid fa-language"></i> انجمن اصلاح اللسان</div><i class="fa-solid fa-chevron-down arrow"></i></div><div class="dept-content">طلبہ کی خطابت اور تحریری صلاحیتوں کو فروغ دینے اور دعوت و عوامی تقریر میں ان کی قابلیت کو بڑھانے کے لیے، انجمن اصلاح اللسان قائم کی گئی تھی۔
+دو ماہر اساتذہ کی رہنمائی میں، ہر جمعرات کو مغرب کے بعد عشاء تک ہفتہ وار پروگرام منعقد کیے جاتے ہیں، جہاں طلبہ اردو، عربی، ہندی اور انگریزی میں تقاریر، تلاوت، نعتیں اور نظمیں مشق کرتے ہیں۔
+نصف سالہ اور سالانہ مقابلے منعقد کیے جاتے ہیں، اور طلبہ کی حوصلہ افزائی کے لیے انعامات تقسیم کیے جاتے ہیں۔
+اس انجمن کی اپنی ایک چھوٹی لائبریری ہے جس میں مختلف موضوعات پر تقریباً 3,000 کتابیں ہیں، ساتھ ہی ملک بھر کے مقبول اخبارات، جرائد اور میگزین کا ایک مجموعہ بھی ہے۔</div></div>
+
+      <div class="pattern"></div>
+    </main>
+  </section>
+
+  <!-- ===================== HINDI VERSION ===================== -->
+  <section id="lang-hi" class="lang-section">
+    <main class="wrapper">
+      <h1>जामिया के विभाग</h1>
+      <div class="subtitle">मदरसा रहमानिया, सुपौल दरभंगा</div>
+
+      <div class="dept-box"><div class="dept-header"><div><i class="fa-solid fa-university"></i> सामान्य परिचय</div><i class="fa-solid fa-chevron-down arrow"></i></div><div class="dept-content">मदरसा रहमानिया इस्लामी ज्ञान और आचरण के प्रसार के लिए समर्पित एक महान संस्था है। इसमें कई अकादमिक और प्रशिक्षण विभाग हैं, प्रत्येक विभाग अपने विशेष क्षेत्र में समर्पण और अनुशासन के साथ कार्य करता है ताकि विद्यार्थियों का धार्मिक, नैतिक और बौद्धिक विकास सर्वोत्तम रूप में हो सके।</div></div>
+
+      <div class="dept-box"><div class="dept-header"><div><i class="fa-solid fa-users-gear"></i> प्रशासन विभाग</div><i class="fa-solid fa-chevron-down arrow"></i></div><div class="dept-content">मदरसे के संविधान के अनुसार, सभी प्रशासनिक और अन्य संबंधित मामलों की देखरेख और प्रबंधन के लिए एक नियमित मजलिस-ए-शूरा (सलाहकार परिषद) और मजलिस-ए-आमिला (कार्यकारी समिति) स्थापित की गई है।
+इस परिषद के वर्तमान अध्यक्ष हज़रत मौलाना सैय्यद अहमद वली फैसल रहमानी (दामत बरकातुहुम), खानकाह रहमानी, मुंगेर के सज्जादा नशीन और बिहार, ओडिशा और झारखंड के अमीर-ए-शरीयत हैं।
+क्षेत्र के भीतर और बाहर की सम्मानित हस्तियां परिषद की सदस्य हैं जो संस्था की शैक्षणिक और प्रशासनिक प्रगति की समीक्षा और निगरानी करती हैं। प्रशासन विभाग इन मामलों के प्रबंधन में मजलिस-ए-शूरा का प्रतिनिधित्व करता है।</div></div>
+
+      <div class="dept-box"><div class="dept-header"><div><i class="fa-solid fa-book-reader"></i> शिक्षा और प्रशिक्षण विभाग</div><i class="fa-solid fa-chevron-down arrow"></i></div><div class="dept-content">मदरसा रहमानिया, सुपौल में प्रारंभिक अरबी स्तर से लेकर दौरा-ए-हदीस शरीफ के अंतिम वर्ष तक शिक्षा की एक सुव्यवस्थित प्रणाली है।
+पाठ्यक्रम पारंपरिक दरस-ए-निज़ामी का अनुसरण करता है और इसमें इतिहास, भूगोल, अंग्रेजी, हिंदी, विज्ञान और गणित जैसे आधुनिक विषय भी शामिल हैं, जिनके लिए उचित व्यवस्था की गई है।
+वर्तमान में, 22 अत्यधिक योग्य शिक्षक विभिन्न इस्लामी और आधुनिक विज्ञानों की शिक्षा में संलग्न हैं।
+यह विभाग शैक्षणिक गतिविधियों, छात्र अनुशासन की निगरानी भी करता है और मध्यावधि और वार्षिक परीक्षाएं आयोजित करता है।</div></div>
+
+      <div class="dept-box"><div class="dept-header"><div><i class="fa-solid fa-bed"></i> छात्रावास</div><i class="fa-solid fa-chevron-down arrow"></i></div><div class="dept-content">मदरसा छात्रावास 500 से अधिक छात्रों के लिए पूर्ण आवास और भोजन प्रदान करता है। छात्रों के निवास और कल्याण के प्रबंधन के लिए छह शिक्षकों को छात्रावास पर्यवेक्षक नियुक्त किया गया है।</div></div>
+
+      <div class="dept-box"><div class="dept-header"><div><i class="fa-solid fa-quran"></i> हिफ़्ज़ और तजवीद विभाग</div><i class="fa-solid fa-chevron-down arrow"></i></div><div class="dept-content">पवित्र कुर'अन सर्वशक्तिमान अल्लाह द्वारा प्रकट की गई सबसे पवित्र और धन्य पुस्तक है। इसे सही ढंग से पढ़ना प्रत्येक मुसलमान का एक आवश्यक कर्तव्य है।
+कंठस्थ करने (हिफ़्ज़) के साथ-साथ, मदरसा आठ कुशल हुफ़ाज़ और कुर्रा की देखरेख में एक अलग तजवीद विभाग भी चलाता है।
+छात्रों को उचित उच्चारण और अभिव्यक्ति (मखारिज) के साथ कुर'अन पढ़ने का प्रशिक्षण दिया जाता है।
+पिछले दस वर्षों से, एक वार्षिक कार्यक्रम आयोजित किया जाता है जिसमें चयनित छात्र एक ही दिन में पूरा कुर'अन पढ़ते हैं।
+पिछले साल, 18 छात्रों ने प्रसिद्ध संस्थानों के प्रसिद्ध कुर्रा की उपस्थिति में इस उल्लेखनीय उपलब्धि को सफलतापूर्वक पूरा किया और उन्हें मूल्यवान पुरस्कार प्रदान किए गए।
+आने वाले सत्र में अरबी अनुभाग में दाखिला लेने वालों को छात्रवृत्ति भी दी जाएगी।
+इस वर्ष, लगभग 25 छात्र इस उपलब्धि के लिए तैयारी कर रहे हैं। अल्लाह उन्हें सफलता प्रदान करे। आमीन।</div></div>
+
+      <div class="dept-box"><div class="dept-header"><div><i class="fa-solid fa-book"></i> पुस्तकालय</div><i class="fa-solid fa-chevron-down arrow"></i></div><div class="dept-content">मदरसे का अपना पुस्तकालय है जिसमें विभिन्न धार्मिक और शैक्षणिक विषयों पर दस हजार से अधिक मूल्यवान पुस्तकें हैं।
+छात्रों की बढ़ती संख्या के कारण, वर्तमान पुस्तकालय स्थान अपर्याप्त हो गया है।
+कई उदार दानदाताओं ने हाल ही में नई पुस्तकें उपहार में दी हैं, और उन्हें ठीक से संग्रहीत करने के लिए तीन कांच के अलमारियों की आवश्यकता है।
+मदरसा दयालु हृदय लाभार्थियों से तफ्सीर, हदीस, फिक़्ह और फतवा साहित्य पर दुर्लभ और प्रामाणिक पुस्तकें दान करने की अपील करता है।</div></div>
+
+      <div class="dept-box"><div class="dept-header"><div><i class="fa-solid fa-scroll"></i> फतवा विभाग</div><i class="fa-solid fa-chevron-down arrow"></i></div><div class="dept-content">यह मदरसे के सबसे महत्वपूर्ण और स्थायी विभागों में से एक है।
+यह विभिन्न स्थानों से प्राप्त धार्मिक प्रश्नों के सुविचारित और संतोषजनक उत्तर प्रदान करता है।
+इस विभाग में फिक़्ह और फतवा की दुर्लभ पुस्तकों की बहुत आवश्यकता है, और यह उदार संरक्षकों के समर्थन पर बहुत अधिक निर्भर करता है।
+वर्तमान में, दो अत्यधिक सक्षम और अनुभवी मुफ्ती इस विभाग में सेवा कर रहे हैं।</div></div>
+
+      <div class="dept-box"><div class="dept-header"><div><i class="fa-solid fa-scale-balanced"></i> इस्लामी न्यायपालिका (दारुल क़ज़ा)</div><i class="fa-solid fa-chevron-down arrow"></i></div><div class="dept-content">यह विभाग कुर'अन और हदीस में निर्धारित न्याय और समानता के सिद्धांतों के अनुसार मुसलमानों के बीच पारिवारिक, घरेलू और सामाजिक विवादों को हल करने में महत्वपूर्ण भूमिका निभाता है।
+अब तक 12,000 से अधिक मामलों का सफलतापूर्वक निपटारा किया जा चुका है, और यह सेवा कुशलतापूर्वक जारी है।</div></div>
+
+      <div class="dept-box"><div class="dept-header"><div><i class="fa-solid fa-utensils"></i> भोजन और खानपान विभाग</div><i class="fa-solid fa-chevron-down arrow"></i></div><div class="dept-content">मदरसा रसोई पूरे वर्ष 495 गरीब और योग्य छात्रों को दैनिक तीन भोजन - नाश्ता, दोपहर का भोजन और रात का भोजन - प्रदान करती है।
+चार रसोइये नियुक्त हैं, और पूरी प्रणाली एक नाज़िम मत्बख (रसोई प्रभारी) की देखरेख में चलती है।</div></div>
+
+      <div class="dept-box"><div class="dept-header"><div><i class="fa-solid fa-desktop"></i> कंप्यूटर विभाग</div><i class="fa-solid fa-chevron-down arrow"></i></div><div class="dept-content">आधुनिक युग में कंप्यूटर शिक्षा के महत्व को ध्यान में रखते हुए, यह विभाग कुछ साल पहले भारत सरकार के मानव संसाधन विकास मंत्रालय के तहत राष्ट्रीय उर्दू भाषा संवर्धन परिषद (NCPUL) द्वारा स्थापित किया गया था।
+एक वर्षीय डिप्लोमा पाठ्यक्रम उर्दू माध्यम में पेश किया जाता है जिसमें हिंदी और अंग्रेजी में निर्देश भी शामिल होते हैं।</div></div>
+
+      <div class="dept-box"><div class="dept-header"><div><i class="fa-solid fa-mosque"></i> प्रचार और प्रसार विभाग (शुबा तबलीग़)</div><i class="fa-solid fa-chevron-down arrow"></i></div><div class="dept-content">इस्लामी एकता, नैतिक सुधार और इस्लाम के संदेश को बढ़ावा देने के लिए, दावत और तबलीग़ के लिए एक विशेष विभाग स्थापित किया गया है।
+शिक्षक और छात्र अपने खाली समय में प्रचार गतिविधियों में सक्रिय रूप से भाग लेते हैं, आस-पास के गांवों और समुदायों का दौरा करते हैं और भाषण देते हैं और लोगों को इस्लामी मूल्यों के अनुसार जीवन जीने के लिए आमंत्रित करते हैं।</div></div>
+
+      <div class="dept-box"><div class="dept-header"><div><i class="fa-solid fa-hammer"></i> निर्माण विभाग</div><i class="fa-solid fa-chevron-down arrow"></i></div><div class="dept-content">यह एक स्वतंत्र विभाग है जो पूरे वर्ष मुख्य परिसर और शाखा भवनों के निर्माण और रखरखाव के लिए जिम्मेदार है।
+इस अनुभाग में अनुभवी पेशेवर काम करते हैं।
+वर्तमान में, मदरसे में 70 कमरे हैं। छात्रों और शिक्षकों की बढ़ती संख्या के कारण, अतिरिक्त कक्षाओं और सुविधाओं का निर्माण करना आवश्यक हो गया है।
+चल रही परियोजनाओं में दस नए कमरे, एक विशाल मस्जिद और 25 नए शौचालय और वुज़ू के क्षेत्र शामिल हैं।
+कुछ निर्माण पहले ही पूरा हो चुका है।
+बढ़ती लागत को देखते हुए, प्रशासन को उम्मीद है कि समर्थक मदरसा रहमानिया को एक मॉडल संस्था बनाने और इसकी विकास परियोजनाओं को पूरा करने में मदद के लिए अपने उदार योगदान जारी रखेंगे।</div></div>
+
+      <div class="dept-box"><div class="dept-header"><div><i class="fa-solid fa-bolt"></i> विद्युत सेवाएं विभाग</div><i class="fa-solid fa-chevron-down arrow"></i></div><div class="dept-content">क्षेत्र में बार-बार बिजली कटौती के कारण, छात्रों को अपनी पढ़ाई में बहुत कठिनाई का सामना करना पड़ता था।
+अल्लाह की कृपा से, अब एक बड़ा जनरेटर स्थापित किया गया है।
+विद्युत सेवाएं विभाग बिजली, पानी और संबंधित सुविधाओं की आपूर्ति का प्रबंधन करता है।</div></div>
+
+      <div class="dept-box"><div class="dept-header"><div><i class="fa-solid fa-language"></i> भाषाई विकास संघ (अंजुमन इस्लाह अल-लिसान)</div><i class="fa-solid fa-chevron-down arrow"></i></div><div class="dept-content">छात्रों की वक्तृत्व और लेखन कौशल विकसित करने और दावत और सार्वजनिक बोलने में उनकी क्षमता बढ़ाने के लिए, अंजुमन इस्लाह अल-लिसान स्थापित किया गया था।
+दो विशेषज्ञ शिक्षकों के मार्गदर्शन में, हर गुरुवार को मग़रिब के बाद ईशा तक साप्ताहिक कार्यक्रम आयोजित किए जाते हैं, जहां छात्र उर्दू, अरबी, हिंदी और अंग्रेजी में भाषण, पाठ, नात और कविताओं का अभ्यास करते हैं।
+मध्यावधि और वार्षिक प्रतियोगिताएं आयोजित की जाती हैं, और छात्रों को प्रोत्साहित करने के लिए पुरस्कार वितरित किए जाते हैं।
+इस संघ की अपनी एक छोटी पुस्तकालय है जिसमें विभिन्न विषयों पर लगभग 3,000 पुस्तकें हैं, साथ ही पूरे देश के लोकप्रिय अखबारों, पत्रिकाओं और मैगज़ीन का एक संग्रह भी है।</div></div>
+
+      <div class="pattern"></div>
+    </main>
+  </section>
+
+  <!-- ✅ Accordion & Language Switch JS -->
+  <script>
+    // Accordion
+    function initAccordion() {
+      document.querySelectorAll('.dept-box').forEach(box => {
+        const header = box.querySelector('.dept-header');
+        header.addEventListener('click', () => {
+          box.classList.toggle('active');
+        });
+      });
+    }
+    initAccordion();
+
+    // Language Switcher
+    const langs = { en: document.getElementById('lang-en'), ur: document.getElementById('lang-ur'), hi: document.getElementById('lang-hi') };
+    document.getElementById('btn-en').onclick = () => switchLang('en');
+    document.getElementById('btn-ur').onclick = () => switchLang('ur');
+    document.getElementById('btn-hi').onclick = () => switchLang('hi');
+
+    function switchLang(code) {
+      Object.values(langs).forEach(s => s.classList.remove('active'));
+      langs[code].classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
